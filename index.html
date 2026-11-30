@@ -659,6 +659,7 @@ html.lb-open{overflow:hidden}
 .sx-bar{position:absolute;top:0;bottom:0;border-radius:4px;overflow:hidden;color:#0c0c18;font-style:normal}
 .sx-bar span{display:block;font-size:.66rem;line-height:20px;padding:0 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sx-row.scenes .sx-bar span{line-height:30px}
+.gapnote{border:1.5px dashed var(--exp);border-radius:14px;padding:14px 18px;color:var(--muted);font-size:.95rem}
 .phbox{display:grid;place-items:center;aspect-ratio:16/9;border:1.5px dashed var(--line);border-radius:20px;background:color-mix(in srgb,var(--stage) 6%,transparent);padding:24px;text-align:center;color:var(--muted);font-size:.95rem}
 .pgrp{list-style:none;font-size:.72rem;font-weight:600;letter-spacing:.02em;color:var(--muted);opacity:.75;margin:14px 0 0;padding:0}
 .plist .pgrp:first-child{margin-top:0}
@@ -800,7 +801,69 @@ const SITE = {
           { p: "Leadership wanted the full timeline and the linking switch tucked away for a cleaner editor. Testing showed people always needed a way back to full control, and hidden linking made the editor behave in ways they couldn't explain. Simple should be the default, not the ceiling: hide complexity until someone needs it, but keep the way to it in plain sight." },
           { quote: { text: "He pushed for testing multiple variants to find the best result, and kept iterating on proposed solutions even after landing on a direction.", who: "Software engineer, Canva" } }
         ]}
-      ]
+      ],
+      // The interview cut: a longer version of this page, shown only when the address has ?long in it.
+      chaptersLong: [
+        { title: "The problem", blocks: [
+          { p: "Feedback kept saying the same thing: our video editor was too limited. Creators wanted the control of a real multi-track editor, and CapCut and others were already giving it to them. To keep the people we had and win new ones, we had to catch up, and quickly." },
+          { p: "Canva's first video editor treated a video as a stack of pages, like a slideshow with a play button. The new model put everything on one page, so every element got its own timing on a multi-track timeline. That was a big step up in power, and a new idea to learn: a main track with layers above it, which the old page controls didn't map onto." },
+          { diagram: "model" },
+          { p: "I joined in June 2025, a few months before launch." }
+        ]},
+        { title: "Finding where it broke", blocks: [
+          { p: "I co-led the beta program with 20 creators across personal, business and professional cohorts. Over two in-person sessions they edited their own footage, first freely and then against a brief, while we watched and asked why." },
+          { gap: "To fill: what the beta changed before launch. The planning doc says it was meant to inform a main track that stays put, limits on vertical rearranging, launch onboarding and the scope of the pre-launch test. Confirm which it actually changed, and add one finding that surprised the team." },
+          { placeholder: "Visual to add: a before and after for the clearest decision the beta changed, or the research synthesis board." },
+          { quote: { text: "Liam was the lead designer who worked strategically to embed research insights into his designs.", who: "Design researcher, Canva" } }
+        ]},
+        { title: "Designed for the phone", blocks: [
+          { p: "On a phone the canvas and the timeline fight for the same screen. I compared how CapCut, Edits and Reels handle it, then designed patterns that fit Canva: a timeline you can resize and an Overlay action in place of drag and drop." },
+          { p: "Reordering clips on the main track was fiddly on a small screen, so I designed a focused view for it, and it shipped. Press and hold a clip, the main track collapses into thumbnails you can drag into a new order and the timeline comes back with everything in place." },
+          { row: [
+            { src: "timeline-resize", w: 496, h: 1080, shape: "phone", alt: "Resizing the mobile timeline between two heights." },
+            { src: "mobile-overlay", w: 496, h: 1080, shape: "phone", alt: "Turning a main track clip into an overlay with a toolbar action." },
+            { src: "mobile-rearrange", w: 496, h: 1076, shape: "phone", alt: "Press and hold a clip, the main track collapses into thumbnails, the clip is dragged to a new spot and the timeline returns with it in place." }
+          ], caption: "Resizing the timeline, making an overlay from the toolbar and rearranging the main track." }
+        ]},
+        { title: "Bringing people across", blocks: [
+          { p: "Moving people to a new mental model is a design problem of its own. I led onboarding for the launch: coach marks for first-time users, and changeboarding for people arriving from the old editor with designs they'd already made." },
+          { row: [
+            { src: "tl-onboarding", w: 496, h: 1080, shape: "phone", alt: "A coach mark appearing as someone adds their first clip on mobile." },
+            { src: "tl-existing-mobile", w: 496, h: 1080, shape: "phone", alt: "An existing design opening in the new editor on mobile." },
+            { src: "tl-switch-mobile", w: 498, h: 1080, shape: "phone", alt: "Starting a new video from the Canva home screen on mobile." }
+          ], caption: "Onboarding on mobile: a coach mark on the first clip, an existing design in the new editor and a new video from home." },
+          { p: "When the new editor launched in October 2025, most people adapted quietly. A small, vocal group did not. Within days I designed a way back: a setting in your profile, a banner inviting people to try the new editor again and copy that explains what changes. Only new designs open in the new editor, so nothing anyone had made moved under them." },
+          { grid: [
+            { src: "fig-optin-banner-zoom", img: true, w: 1360, h: 765, shape: "wide", alt: "A banner in the old editor inviting people to try the new one, with a link to their profile.", cap: "The invitation back, in the old editor." },
+            { src: "fig-optin-setting", img: true, w: 1360, h: 765, shape: "wide", alt: "Profile settings with a switch for the new multi-track video editor.", cap: "The switch, in profile settings." }
+          ] },
+          { p: "A short survey asked why at the moment someone switched back, which gave the team reasons, not just a rate. About 1 in 70 switched back, and about 1 in 8 of those later came back." },
+          { gap: "To fill: the top one or two reasons people gave in the survey, and what the team did with them." }
+        ]},
+        { title: "A year of fixing", blocks: [
+          { p: "After launch I worked through the paper cuts with engineering: playhead behaviour, selection, drag and drop, audio and transitions. I started weekly design office hours so engineers could bring problems in flight and we could solve them in the room." },
+          { p: "Most of the improvements I led were written up as specs that engineers built from directly." },
+          { grid: [
+            { src: "fig-slip-board", img: true, w: 1600, h: 1131, shape: "wide", alt: "Spec board for trim and slip on desktop and mobile.", cap: "<b>Trim and slip.</b> Slip moves the footage inside a clip without moving the clip, as audio already could. It shipped." },
+            { src: "fig-snap-board", img: true, w: 1341, h: 960, shape: "wide", alt: "Spec for the snapping indicator on desktop and mobile.", cap: "<b>Snapping indicators.</b> A line appears only when a dragged edge comes within reach of something real. Built from customer feedback." },
+            { src: "zoom-bar", w: 1600, h: 898, shape: "wide", alt: "The trimmed-down bottom bar with a segmented zoom control.", cap: "<b>Zoom you can find.</b> Zoom sat behind a toggle that was easy to miss. A segmented control gave it a clear affordance, and timeline zoom actions went up by about 20%." },
+            { src: "fig-dropzone", img: true, w: 1360, h: 765, shape: "wide", alt: "Dragging a video from the uploads panel. The main track in the timeline shows a dashed Drop media here zone.", cap: "<b>Drop zones you can see.</b> Start dragging and the main track shows exactly where media will land. Before, people dropped onto the track above by mistake." }
+          ] },
+          { media: { src: "fig-trim-states", img: true, w: 772, h: 298, shape: "wide", alt: "A grid of clip states: deselected, selected, hover and edge hover.", caption: "Trim handle states. Every state for main and overlay tracks, with and without comments." } },
+          { placeholder: "Spec page to add: a full spec page, to show how engineers built from it." }
+        ]},
+        { title: "Simple by default", blocks: [
+          { p: "Publishing was slower to recover than we hoped. The confusion wasn't any one control, it was the model itself, which our launch-scoped tests had missed. Templates made it worse: one could become dozens of rows. The answer was a simple view that hides element tracks until you ask for them, with linking that keeps overlays moving with their scene." },
+          { media: { src: "simple-full", w: 1600, h: 898, shape: "wide", alt: "Switching between the simple timeline and the full multi-track timeline on desktop.", caption: "Simple view and full timeline. One control switches between them." } },
+          { placeholder: "Visual to add: the direction leadership preferred, with the full timeline and linking switch tucked away, next to the one testing supported." },
+          { p: "Testing changed the defaults. People rated linking very useful but couldn't find its control, and in the first experiment only about one in four found their way out of the simple view. So the design remembers the view you choose, and puts the way to see everything where people already look." }
+        ]},
+        { title: "What I learned", blocks: [
+          { p: "Senior leadership saw the simple timeline as the answer. The full timeline and the switch for linking looked like lower priorities, and the instinct was to tuck them away for a cleaner editor." },
+          { p: "Testing told a more nuanced story. People liked the simple view, but they always needed a way back to full control. With linking on by default and its control hidden, the editor behaved in ways they couldn't explain. Simple should be the default, not the ceiling: hide complexity until someone needs it, but keep the way to it in plain sight." },
+          { quote: { text: "He pushed for testing multiple variants to find the best result, and kept iterating on proposed solutions even after landing on a direction.", who: "Software engineer, Canva" } }
+        ]}
+      ],
     },
     {
       slug: "beat-sync", kind: "case", title: "Beat Sync", short: "Beat Sync",
@@ -1687,12 +1750,15 @@ const MV = {"ai-comments":"8de9422f","ai-desktop":"7f9d1144","ai-mobile":"1ee9f9
         '<p class="mdl-c">Page backgrounds become video scenes on a single page. Every element gets its own start and duration, so timing can run across scenes on as many tracks as you need.</p></div>' +
       '</div><figcaption>The schema change behind the new editor, simplified.</figcaption></figure>';
   }
+  // The interview cut: open any page with ?long in the address to see the longer version of a project, where one exists.
+  const LONG = /[?&]long\b/.test(location.search);
   function block(b){ return rvWrap(b.rv, blockInner(b)); }
   function blockInner(b){
     if (b.p) return '<p>' + esc(b.p) + '</p>';
     if (b.grid) return '<div class="fgrid' + (b.grid.length === 2 ? ' two' : '') + '">' + b.grid.map(m => '<figure class="fig">' + stage(device(m), null, 'tile') + verdict(m) + (m.cap ? '<figcaption>' + capHTML(m.cap) + '</figcaption>' : '') + '</figure>').join('') + '</div>';
     if (b.table) return '<table class="tbl"><thead><tr>' + b.table.head.map(h => '<th>' + esc(h) + '</th>').join('') + '</tr></thead><tbody>' + b.table.rows.map(r => '<tr>' + r.map(c => '<td>' + esc(c) + '</td>').join('') + '</tr>').join('') + '</tbody></table>';
     if (b.diagram === 'model') return modelDiagram();
+    if (b.gap) return '<p class="gapnote">' + esc(b.gap) + '</p>';
     if (b.placeholder) return '<figure class="fig"><div class="phbox"><span>' + esc(b.placeholder) + '</span></div></figure>';
     if (b.media) return figure(b.media);
     if (b.row) return '<figure class="fig">' + stage(b.row.map(device).join(''), null, 'row') + b.row.map(verdict).join('') + (b.caption ? '<figcaption>' + esc(b.caption) + '</figcaption>' : '') + '</figure>';
@@ -1722,7 +1788,7 @@ const MV = {"ai-comments":"8de9422f","ai-desktop":"7f9d1144","ai-mobile":"1ee9f9
       '</header>' +
       '<div class="hero">' + rvWrap(w.heroRv, figure(w.hero, w.slug)) + '</div>' +
       briefHTML(w) +
-      '<div class="chapters">' + w.chapters.map((c, n) =>
+      '<div class="chapters">' + ((LONG && w.chaptersLong) || w.chapters).map((c, n) =>
         '<section class="chapter' + (FLAGS.review && c.rv ? ' rv-ch' : '') + '" id="ch' + n + '" data-title="' + esc(c.title) + '"><h2>' + esc(c.title) + '</h2><div class="body">' + rvWrap(c.rv, c.blocks.map(block).join('')) + '</div></section>').join('') +
       '</div>' +
       '<nav class="next" aria-label="Next project"><a class="go" href="#work-' + nx.slug + '" data-route><span>' + esc(nx.title) + '</span>' + arrow + '</a></nav>' +
