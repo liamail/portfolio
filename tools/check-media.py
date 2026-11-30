@@ -21,6 +21,7 @@ from PIL import Image
 
 REVIEWED = {    # src: reason the edge band is real content
     'ai-mobile': 'phone UI below the home indicator',
+    'sticky-track': 'page margin below the two side-by-side editors',
     'beat-sync': 'phone UI below the home indicator',
     'mobile-ia': 'phone UI below the home indicator',
     'mobile-overlay': 'phone UI below the home indicator',
