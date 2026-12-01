@@ -22,6 +22,7 @@ from PIL import Image
 REVIEWED = {    # src: reason the edge band is real content
     'ai-mobile': 'phone UI below the home indicator',
     'sticky-track': 'page margin below the two side-by-side editors',
+    'fig-zoom-fit': 'the spec board\'s own white margin on the left',
     'tl-onboarding-desktop': 'gradient header of the Canva home screen in the opening frames',
     'beat-sync': 'phone UI below the home indicator',
     'mobile-ia': 'phone UI below the home indicator',
