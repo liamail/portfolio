@@ -860,17 +860,17 @@ const SITE = {
           { p: "I joined in June 2025, a few months before launch." }
         ]},
         { title: "Finding where it broke", blocks: [
-          { p: "I co-led the beta program with 20 creators across personal, business and professional cohorts. Over two in-person sessions they edited their own footage, first freely and then against a brief, while we watched and asked why." },
-          { p: "It didn't turn up one big blocker. It turned up paper cuts, and a lot of what I fixed over the next year traces back to it." },
+          { p: "I co-led the beta program: 20 creators across personal, business and professional cohorts, editing their own footage while we watched and asked why." },
+          { p: "It surfaced a long list of paper cuts, and a lot of what I fixed over the next year traces back to it. Three of them, shown below:" },
           { list: [
-            ["The main track scrolled away.", "The whole timeline scrolled as one, so as tracks were added above and below it, or the timeline was resized, the main track slid out of view. That mattered because the main track drives the design: people time and position overlays against its clips, so they need to see it. Now it's the anchor: it stays in view, and the other tracks scroll around it."],
-            ["Media landed on the wrong track.", "People dropped clips onto the top track, which showed even when empty, and barely used the main track. Now, as soon as you drag something in from the side panel, a drop zone appears on the main track, so an empty design shows you where to start. It shipped."],
-            ["Templates opened too small to work with.", "Elements came in too slim to grab without zooming. I designed a default zoom that fits the timeline to the design, with minimum sizes so clips stay easy to work with. It ran as an experiment, then was paused while engineering works through performance issues. The design still stands."]
+            ["The main track scrolled away.", "It drives the design, so now it stays in view."],
+            ["Media landed on the wrong track.", "A drop zone now shows an empty design where to start. It shipped."],
+            ["Templates opened too small to work with.", "A default zoom fits the timeline to the design. It ran as an experiment, then was paused over performance issues."]
           ] },
           { row: [
             { src: "sticky-a", w: 1092, h: 1158, shape: "wide", alt: "Before: an editor with overlay tracks above the main track and two audio tracks below. Scrolling up to the top tracks, the main track scrolls away with the audio." },
             { src: "sticky-b", w: 1092, h: 1158, shape: "wide", alt: "After: the same editor scrolling up. The audio scrolls away, but the main track stays at the bottom and the overlays scroll behind it." }
-          ], labels: ["Before", "After"], caption: "The main track as the anchor. Before, it scrolled away with the audio. After, the audio scrolls away and the main track stays in view." },
+          ], labels: ["Before", "After"], caption: "The main track as the anchor. People time and position overlays against its clips, so it stays in view while the audio scrolls away." },
           { grid: [
             { src: "empty-dropzone", w: 1600, h: 864, shape: "wide", alt: "An empty video design. A video is dragged from the Elements panel, a drop zone appears on the main track and the clip lands there.", cap: "<b>A place to start.</b> Drag anything in and the main track shows where it goes." },
             { src: "fig-zoom-fit", img: true, w: 1468, h: 1950, shape: "doc", alt: "Spec for default timeline zoom. Principles: fill the space, minimum widths for clips, captions and audio, restore zoom when a design reopens and keep the add button in view. Example scenarios for short, medium and long designs, designs with secondary elements and designs with long audio.", cap: "<b>Zoom to fit.</b> The rules, and how it handles short, medium and long designs." }
