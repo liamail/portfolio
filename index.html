@@ -449,7 +449,11 @@ article .fig .stage:not(:has(video)){touch-action:manipulation}
 /* the overlay's close: the same button, smaller, tucked into the top-right corner clear of any notch */
 /* The project's close starts level with the top of the year label and scrolls with the page until it
    reaches the usual spot, where it sticks (placeClose sets its top). */
-.navclose{transition:opacity .22s var(--ease-io),transform .32s var(--ease),color var(--t-fast)}
+/* Sticky, not fixed: it sits in the page level with the year label and the browser keeps it pinned
+   once that scrolls past, so it moves with the page exactly, rubber band included. placeClose sets the
+   margins that line it up; it takes no space in the flow. */
+.navclose{position:sticky;top:var(--tabs-top);right:auto;z-index:30;margin:0 0 calc(-1 * var(--nav-h)) auto;transition:opacity .22s var(--ease-io),transform .32s var(--ease),color var(--t-fast)}
+main article{display:flow-root}
 .lb .lb-x{top:calc(env(safe-area-inset-top,0px) + 16px);right:calc(env(safe-area-inset-right,0px) + 16px);width:40px;height:40px;border-radius:10px;z-index:2;cursor:pointer;font:inherit;opacity:0;transform:scale(.6);transition:opacity .2s var(--ease-io),transform .32s var(--ease),color var(--t-fast)}
 .lb.on .lb-x{opacity:1;transform:none;transition-delay:.14s}
 .lb.on .lb-x:active{transform:scale(.94)}
@@ -915,7 +919,7 @@ const SITE = {
             { src: "fig-snap-spec", img: true, w: 1800, h: 1225, shape: "wide", alt: "Spec for the snapping indicator: a vertical line where a dragged edge meets another edge, a recoloured playhead when it meets the playhead, and notes on when to show and hide it.", cap: "<b>Snapping indicators.</b> A line appears only when a dragged edge comes within reach of something real. Built from customer feedback." },
             { src: "zoom-bar", w: 1600, h: 898, shape: "wide", alt: "The trimmed-down bottom bar with a segmented zoom control.", cap: "<b>Zoom you can find.</b> Zoom sat behind a toggle that was easy to miss. A segmented control gave it a clear affordance, and timeline zoom actions went up by about 20%." },
             { src: "mm-btrack", w: 1600, h: 974, shape: "wide", alt: "Match and Move appearing between two overlay clips.", cap: "<b>Match and Move on overlay tracks.</b> People missed the page-based version, so I prototyped bringing it back where two overlay clips meet. An exploration that didn't ship." },
-            { src: "fig-toolbar-ia", img: true, w: 1280, h: 628, shape: "wide", alt: "Two mobile editor screens. The first shows a new bottom toolbar with Canva AI, Templates, Media, Audio, Text and Captions at the top level. The second shows a second level with Animations and Graphics.", cap: "<b>A toolbar that invites more content.</b> The more content a design had, the more likely it was to be published, one of our key metrics. So I explored a toolbar structure that puts adding content first." }
+            { src: "toolbar-ia", w: 1272, h: 640, shape: "wide", alt: "The bottom of the mobile editor, below the main track. Tapping through a new toolbar: Canva AI, Templates, Media, Audio, Text and Captions at the top level, each opening its own set of options, then the toolbars for a selected element and clip.", cap: "<b>A toolbar that invites more content.</b> The more content a design had, the more likely it was to be published, one of our key metrics. So I explored a toolbar structure that puts adding content first." }
           ] }
         ]},
         { title: "Simple by default", blocks: [
@@ -1165,7 +1169,7 @@ const SITE = {
   /* ---------- media ---------- */
   // Each file's address carries a fingerprint of its contents, so a changed file is always fetched
   // fresh rather than from a browser's cache. Written by tools/stamp-media.py.
-const MV = {"ai-comments":"8de9422f","ai-desktop":"7f9d1144","ai-mobile":"1ee9f9d0","auto-timing":"52244b75","balance":"d49c19ed","beat-sync":"dd5680ed","beat-zoom":"8a52d630","bs-snap":"4028534a","bs-zoom":"4f8a1164","cv-beatsync":"deda03ac","cv-bgremove":"efe5136e","cv-dragdrop":"cd835d21","cv-highlights":"bc19e7e6","duck":"d97d6332","empty-dropzone":"adc9937d","enhance":"5702ab93","fig-ai-prompt":"916cc49a","fig-dropzone":"92c0445e","fig-mm-flyout":"eff1cb25","fig-optin-banner":"98e9b26a","fig-optin-banner-zoom":"f067e0e2","fig-optin-setting":"3c548560","fig-rearrange-spec":"bbc2c359","fig-slip-board":"bed82c76","fig-snap-board":"f036325c","fig-snap-spec":"7b35ca59","fig-toolbar-ia":"dac0c129","fig-trim-states":"896d77a9","fig-trim-width":"255fbd9d","fig-zoom-fit":"8d8b3453","match-move":"22cf972d","mm-btrack":"2ce5af4e","mobile-ia":"a2e44fd2","mobile-overlay":"74762ec2","mobile-rearrange":"b4841362","mute":"a4d12411","overlay-drop":"a0815be7","simple-full":"b2e8ed6e","smart-trim":"3a9f8a9a","spec-thumb-a":"2ab45d16","spec-thumb-b":"85df0a2c","sticky-a":"8c367819","sticky-b":"75a2dde7","timeline-canvas":"bcd3dc0d","timeline-mobile":"2e0d99be","timeline-resize":"766a62cb","tl-existing-mobile":"d682bd27","tl-onboarding":"74971a7c","tl-onboarding-desktop":"e0ddc7ac","tl-switch-mobile":"69b1b141","zoom-bar":"bd9ceaf9"};  // media fingerprints, written by tools/stamp-media.py
+const MV = {"ai-comments":"8de9422f","ai-desktop":"7f9d1144","ai-mobile":"1ee9f9d0","auto-timing":"52244b75","balance":"d49c19ed","beat-sync":"dd5680ed","beat-zoom":"8a52d630","bs-snap":"4028534a","bs-zoom":"4f8a1164","cv-beatsync":"deda03ac","cv-bgremove":"efe5136e","cv-dragdrop":"cd835d21","cv-highlights":"bc19e7e6","duck":"d97d6332","empty-dropzone":"adc9937d","enhance":"5702ab93","fig-ai-prompt":"916cc49a","fig-dropzone":"92c0445e","fig-mm-flyout":"eff1cb25","fig-optin-banner":"98e9b26a","fig-optin-banner-zoom":"f067e0e2","fig-optin-setting":"3c548560","fig-rearrange-spec":"bbc2c359","fig-slip-board":"bed82c76","fig-snap-board":"f036325c","fig-snap-spec":"7b35ca59","fig-trim-states":"896d77a9","fig-trim-width":"255fbd9d","fig-zoom-fit":"8d8b3453","match-move":"22cf972d","mm-btrack":"2ce5af4e","mobile-ia":"a2e44fd2","mobile-overlay":"74762ec2","mobile-rearrange":"b4841362","mute":"a4d12411","overlay-drop":"a0815be7","simple-full":"b2e8ed6e","smart-trim":"3a9f8a9a","spec-thumb-a":"2ab45d16","spec-thumb-b":"85df0a2c","sticky-a":"8c367819","sticky-b":"75a2dde7","timeline-canvas":"bcd3dc0d","timeline-mobile":"2e0d99be","timeline-resize":"766a62cb","tl-existing-mobile":"d682bd27","tl-onboarding":"74971a7c","tl-onboarding-desktop":"e0ddc7ac","tl-switch-mobile":"69b1b141","toolbar-ia":"1405b1bb","zoom-bar":"bd9ceaf9"};  // media fingerprints, written by tools/stamp-media.py
   const mv = src => MV[src] ? '?v=' + MV[src] : '';
   function device(m){
     if (m.img) return '<div class="device ' + m.shape + ' pic" style="aspect-ratio:' + m.w + ' / ' + m.h + '"><span class="scr"><img class="still" src="media/' + m.src + '.jpg' + mv(m.src) + '" alt="' + esc(m.alt) + '"></span></div>';
@@ -1909,13 +1913,15 @@ const MV = {"ai-comments":"8de9422f","ai-desktop":"7f9d1144","ai-mobile":"1ee9f9
       st.appendChild(b);
     });
   }
-  // The close starts level with the top of the year label, then sticks at its usual spot once that scrolls past.
+  // Line the sticky close up: level with the top of the year label, its right edge on the page margin.
+  // Only layout changes move these, so the browser does all the scrolling.
   function placeClose(){
-    const x = main.querySelector('.navclose'), yr = main.querySelector('.work-head .yr'); if (!x) return;
-    x.style.top = ''; const stick = parseFloat(getComputedStyle(x).top);   // the usual spot, from the stylesheet
-    if (yr) x.style.top = Math.max(stick, yr.getBoundingClientRect().top) + 'px';
+    const x = main.querySelector('.navclose'), art = x && x.closest('article'), yr = main.querySelector('.work-head .yr'); if (!x || !art) return;
+    const a = art.getBoundingClientRect(), right = main.getBoundingClientRect().right + 3;   // mirrors the tabs: 3px outside the content column
+    const d = yr ? yr.getBoundingClientRect().top - a.top : 0;
+    x.style.marginTop = d + 'px'; x.style.marginBottom = 'calc(-1 * var(--nav-h) - ' + d + 'px)';
+    x.style.marginRight = (a.right - right) + 'px';
   }
-  window.addEventListener('scroll', placeClose, { passive: true });
   window.addEventListener('resize', placeClose);
   let lb = null, lbFrom = null;
   /* Full screen: the visual flies from its place on the page to the middle of a liquid-glass overlay
