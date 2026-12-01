@@ -681,6 +681,28 @@ html.lb-open{overflow:hidden}
    (.mdl-h): same size, weight and colour, 12px above the frame */
 .stage.labelled{padding-top:calc(var(--sp) + .95rem * 1.3 + 12px)}
 .dlab{position:absolute;left:0;bottom:calc(100% + 12px);font-size:.95rem;font-weight:600;line-height:1.3;color:var(--ink);white-space:nowrap}
+/* spec column beside a prototype, on the stage itself: light text, quiet dividers, visuals left-aligned */
+.stage.with-spec{justify-content:center;align-items:stretch;gap:clamp(20px,4vw,56px)}
+.stage.with-spec .device{align-self:center}
+.speccol{flex:0 1 380px;min-width:0;display:flex;flex-direction:column;color:var(--ink)}
+.speccol section{flex:1;display:flex;flex-direction:column;justify-content:center;padding:18px 0;border-top:1px solid color-mix(in srgb,var(--ink) 12%,transparent)}
+.speccol section:first-child{border-top:0;padding-top:0}
+.speccol section:last-child{padding-bottom:0}
+.speccol h3{font-size:1.05rem;font-weight:600;line-height:1.3;letter-spacing:-.005em}
+.speccol p{margin:4px 0 0;font-size:.88rem;line-height:1.45;color:var(--muted)}
+.sv{margin-top:16px;height:clamp(100px,11.5vw,132px);display:flex;align-items:center}
+.sv-thumbs{gap:22px}
+.st{display:block;width:clamp(60px,6.8vw,78px);aspect-ratio:149/193;border-radius:9px;overflow:hidden;background:#222}
+.st img{display:block;width:100%;height:100%;object-fit:cover}
+.st.sel{width:clamp(68px,7.8vw,90px);aspect-ratio:154/230;padding:2px;border:3px solid #8B3DFF;border-radius:13px;background:#fff}
+.st.sel img{border-radius:8px}
+.sv-shift{height:100%;width:auto;display:block;margin-left:-10px}
+.sv-wig{position:relative;width:clamp(100px,11.5vw,132px)}
+.sv-arc{position:absolute;inset:0;width:100%;height:100%}
+.st.wig{position:absolute;left:22%;top:16%;width:52%;aspect-ratio:149/193;animation:wig 1.1s var(--ease-io) infinite alternate;transform-origin:50% 60%}
+@keyframes wig{from{transform:rotate(-3.5deg)}to{transform:rotate(3.5deg)}}
+@media (prefers-reduced-motion:reduce){.st.wig{animation:none}}
+@media (max-width:640px){.stage.with-spec{flex-direction:column;align-items:center}.stage.row.with-spec .device.phone{flex:none;width:min(72%,300px)}.speccol{flex:none;width:100%}}
 .gapnote{border:1.5px dashed var(--exp);border-radius:14px;padding:14px 18px;color:var(--muted);font-size:.95rem}
 .phbox{display:grid;place-items:center;aspect-ratio:16/9;border:1.5px dashed var(--line);border-radius:20px;background:color-mix(in srgb,var(--stage) 6%,transparent);padding:24px;text-align:center;color:var(--muted);font-size:.95rem}
 .pgrp{list-style:none;font-size:.72rem;font-weight:600;letter-spacing:.02em;color:var(--muted);opacity:.75;margin:14px 0 0;padding:0}
@@ -858,9 +880,8 @@ const SITE = {
             { src: "mobile-overlay", w: 496, h: 1080, shape: "phone", alt: "Turning a main track clip into an overlay with a toolbar action." }
           ], caption: "Resizing the timeline and making an overlay from the toolbar." },
           { row: [
-            { src: "mobile-rearrange", w: 496, h: 1076, shape: "phone", alt: "Press and hold a clip, the main track collapses into thumbnails, the clip is dragged to a new spot and the timeline returns with it in place." },
-            { src: "fig-rearrange-spec", img: true, w: 1024, h: 2512, shape: "doc", alt: "Three details from the rearrange spec: poster frames that fill each thumbnail, a neighbour that moves aside once the dragged clip's centre meets its edge, and the other clips rocking gently to show they can move." }
-          ], caption: "Rearranging the main track, and three details from the spec behind it." }
+            { src: "mobile-rearrange", w: 496, h: 1076, shape: "phone", alt: "Press and hold a clip, the main track collapses into thumbnails, the clip is dragged to a new spot and the timeline returns with it in place." }
+          ], spec: "rearrange", caption: "Rearranging the main track, and three details from the spec behind it." }
         ]},
         { title: "Bringing people across", blocks: [
           { p: "Moving people to a new mental model is a design problem of its own. I led onboarding for the launch: coach marks for first-time users, and changeboarding for people arriving from the old editor with designs they'd already made." },
@@ -879,18 +900,17 @@ const SITE = {
         ]},
         { title: "A year of fixing", blocks: [
           { p: "After launch I worked through the paper cuts with engineering: playhead behaviour, selection, drag and drop, audio and transitions. I started weekly design office hours so engineers could bring problems in flight and we could solve them in the room." },
-          { p: "Most of the improvements I led were written up as specs that engineers built from directly." },
+          { p: "Most of the improvements I led were written up as specs that engineers built from directly. Some ideas I explored first in prototypes and motion studies." },
           { grid: [
-            { src: "fig-slip-board", img: true, w: 1600, h: 1131, shape: "wide", alt: "Spec board for trim and slip on desktop and mobile.", cap: "<b>Trim and slip.</b> Slip moves the footage inside a clip without moving the clip, as audio already could. It shipped." },
             { src: "fig-snap-spec", img: true, w: 1800, h: 1225, shape: "wide", alt: "Spec for the snapping indicator: a vertical line where a dragged edge meets another edge, a recoloured playhead when it meets the playhead, and notes on when to show and hide it.", cap: "<b>Snapping indicators.</b> A line appears only when a dragged edge comes within reach of something real. Built from customer feedback." },
-            { src: "fig-trim-width", img: true, w: 1800, h: 1299, shape: "wide", alt: "Spec for trimming narrow clips: below 24px no trimming until selected, invisible handles from 24px, handles on hover from 48px and trim zones reaching 32px at 128px wide.", cap: "<b>Trim targets that scale.</b> Below 24px a clip can't be trimmed until it's selected. Wider clips get trim zones a quarter of their width, up to 32px." },
-            { src: "zoom-bar", w: 1600, h: 898, shape: "wide", alt: "The trimmed-down bottom bar with a segmented zoom control.", cap: "<b>Zoom you can find.</b> Zoom sat behind a toggle that was easy to miss. A segmented control gave it a clear affordance, and timeline zoom actions went up by about 20%." }
+            { src: "zoom-bar", w: 1600, h: 898, shape: "wide", alt: "The trimmed-down bottom bar with a segmented zoom control.", cap: "<b>Zoom you can find.</b> Zoom sat behind a toggle that was easy to miss. A segmented control gave it a clear affordance, and timeline zoom actions went up by about 20%." },
+            { src: "mm-btrack", w: 1600, h: 974, shape: "wide", alt: "Match and Move appearing between two overlay clips.", cap: "<b>Match and Move on overlay tracks.</b> People missed the page-based version, so I prototyped bringing it back where two overlay clips meet. An exploration that didn't ship." },
+            { src: "overlay-drop", w: 992, h: 526, shape: "wide", alt: "Blocks standing in for clips. One lifts off the main track and settles above it.", cap: "<b>Lifting a clip off the main track.</b> A motion study to settle the lift, the gap it leaves and the landing." }
           ] }
         ]},
         { title: "Simple by default", blocks: [
           { p: "Publishing was slower to recover than we hoped. The confusion wasn't any one control, it was the model itself, which our launch-scoped tests had missed. Templates made it worse: one could become dozens of rows. The answer was a simple view that hides element tracks until you ask for them, with linking that keeps overlays moving with their scene." },
           { media: { src: "simple-full", w: 1600, h: 898, shape: "wide", alt: "Switching between the simple timeline and the full multi-track timeline on desktop.", caption: "Simple view and full timeline. One control switches between them." } },
-          { placeholder: "Visual to add: the direction leadership preferred, with the full timeline and linking switch tucked away, next to the one testing supported." },
           { p: "Testing changed the defaults. People rated linking very useful but couldn't find its control, and in the first experiment only about one in four found their way out of the simple view. So the design remembers the view you choose, and puts the way to see everything where people already look." }
         ]},
         { title: "What I learned", blocks: [
@@ -1131,7 +1151,7 @@ const SITE = {
   /* ---------- media ---------- */
   // Each file's address carries a fingerprint of its contents, so a changed file is always fetched
   // fresh rather than from a browser's cache. Written by tools/stamp-media.py.
-const MV = {"ai-comments":"8de9422f","ai-desktop":"7f9d1144","ai-mobile":"1ee9f9d0","auto-timing":"52244b75","balance":"d49c19ed","beat-sync":"dd5680ed","beat-zoom":"8a52d630","bs-snap":"4028534a","bs-zoom":"4f8a1164","cv-beatsync":"deda03ac","cv-bgremove":"efe5136e","cv-dragdrop":"cd835d21","cv-highlights":"bc19e7e6","duck":"d97d6332","empty-dropzone":"adc9937d","enhance":"5702ab93","fig-ai-prompt":"916cc49a","fig-dropzone":"92c0445e","fig-mm-flyout":"eff1cb25","fig-optin-banner":"98e9b26a","fig-optin-banner-zoom":"bd7d4aad","fig-optin-setting":"3c548560","fig-rearrange-spec":"bbc2c359","fig-slip-board":"bed82c76","fig-snap-board":"f036325c","fig-snap-spec":"7b35ca59","fig-trim-states":"896d77a9","fig-trim-width":"255fbd9d","fig-zoom-fit":"8d8b3453","match-move":"22cf972d","mm-btrack":"2ce5af4e","mobile-ia":"a2e44fd2","mobile-overlay":"74762ec2","mobile-rearrange":"b4841362","mute":"a4d12411","overlay-drop":"a0815be7","simple-full":"b2e8ed6e","smart-trim":"3a9f8a9a","sticky-a":"8c367819","sticky-b":"75a2dde7","timeline-canvas":"bcd3dc0d","timeline-mobile":"2e0d99be","timeline-resize":"766a62cb","tl-existing-mobile":"d682bd27","tl-onboarding":"74971a7c","tl-onboarding-desktop":"e0ddc7ac","tl-switch-mobile":"69b1b141","zoom-bar":"bd9ceaf9"};  // media fingerprints, written by tools/stamp-media.py
+const MV = {"ai-comments":"8de9422f","ai-desktop":"7f9d1144","ai-mobile":"1ee9f9d0","auto-timing":"52244b75","balance":"d49c19ed","beat-sync":"dd5680ed","beat-zoom":"8a52d630","bs-snap":"4028534a","bs-zoom":"4f8a1164","cv-beatsync":"deda03ac","cv-bgremove":"efe5136e","cv-dragdrop":"cd835d21","cv-highlights":"bc19e7e6","duck":"d97d6332","empty-dropzone":"adc9937d","enhance":"5702ab93","fig-ai-prompt":"916cc49a","fig-dropzone":"92c0445e","fig-mm-flyout":"eff1cb25","fig-optin-banner":"98e9b26a","fig-optin-banner-zoom":"bd7d4aad","fig-optin-setting":"3c548560","fig-rearrange-spec":"bbc2c359","fig-slip-board":"bed82c76","fig-snap-board":"f036325c","fig-snap-spec":"7b35ca59","fig-trim-states":"896d77a9","fig-trim-width":"255fbd9d","fig-zoom-fit":"8d8b3453","match-move":"22cf972d","mm-btrack":"2ce5af4e","mobile-ia":"a2e44fd2","mobile-overlay":"74762ec2","mobile-rearrange":"b4841362","mute":"a4d12411","overlay-drop":"a0815be7","simple-full":"b2e8ed6e","smart-trim":"3a9f8a9a","spec-thumb-a":"2ab45d16","spec-thumb-b":"85df0a2c","sticky-a":"8c367819","sticky-b":"75a2dde7","timeline-canvas":"bcd3dc0d","timeline-mobile":"2e0d99be","timeline-resize":"766a62cb","tl-existing-mobile":"d682bd27","tl-onboarding":"74971a7c","tl-onboarding-desktop":"e0ddc7ac","tl-switch-mobile":"69b1b141","zoom-bar":"bd9ceaf9"};  // media fingerprints, written by tools/stamp-media.py
   const mv = src => MV[src] ? '?v=' + MV[src] : '';
   function device(m){
     if (m.img) return '<div class="device ' + m.shape + ' pic" style="aspect-ratio:' + m.w + ' / ' + m.h + '"><span class="scr"><img class="still" src="media/' + m.src + '.jpg' + mv(m.src) + '" alt="' + esc(m.alt) + '"></span></div>';
@@ -1785,6 +1805,25 @@ const MV = {"ai-comments":"8de9422f","ai-desktop":"7f9d1144","ai-mobile":"1ee9f9
         '<p class="mdl-c">Page backgrounds become video scenes on a single page. Every element gets its own start and duration, so timing can run across scenes on as many tracks as you need.</p></div>' +
       '</div><figcaption>The schema change behind the new editor, simplified.</figcaption></figure>';
   }
+  /* Spec details set straight onto the stage beside a prototype: title, description, then the visual,
+     redrawn for the dark stage (only the two photos come from the spec itself). */
+  const SPECS = {
+    rearrange: '<div class="speccol" role="group" aria-label="Three details from the rearrange spec">' +
+      '<section><h3>Pseudo main track elements</h3><p>Poster frames fill the thumbnail, never tile.</p>' +
+        '<div class="sv sv-thumbs"><span class="st sel"><img src="media/spec-thumb-a.jpg" alt="A selected thumbnail, outlined in purple, its poster frame filling it"></span><span class="st"><img src="media/spec-thumb-b.jpg" alt="An unselected thumbnail, its poster frame filling it"></span></div></section>' +
+      '<section><h3>Magnetic shift</h3><p>A neighbour moves aside once the dragged clip’s centre meets its edge.</p>' +
+        '<div class="sv"><svg class="sv-shift" viewBox="0 0 230 170" role="img" aria-label="The dragged clip, its centre line on the left edge of its neighbour, which shifts right">' +
+          '<defs><pattern id="hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="9" height="9" fill="rgba(123,155,240,.10)"/><line x1="0" y1="0" x2="0" y2="9" stroke="rgba(140,170,250,.45)" stroke-width="2"/></pattern></defs>' +
+          '<rect x="93" y="34" width="90" height="102" rx="11" fill="url(#hatch)" stroke="rgba(140,170,250,.45)" stroke-width="1.5" opacity=".75"/>' +
+          '<rect x="40" y="20" width="104" height="130" rx="12" fill="url(#hatch)" stroke="#8CAAFA" stroke-width="2"/>' +
+          '<path d="M92 4V166" stroke="#E040E8" stroke-width="2" stroke-dasharray="3 4"/>' +
+          '<path d="M92 85H10M17 79l-7 6 7 6" fill="none" stroke="rgba(224,64,232,.35)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>' +
+          '<path d="M144 85H220M213 79l7 6-7 6" fill="none" stroke="#E040E8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div></section>' +
+      '<section><h3>Mobility wiggle</h3><p>Every clip but the selected one rocks gently, showing it can move.</p>' +
+        '<div class="sv sv-wig"><svg class="sv-arc" viewBox="0 0 120 140" aria-hidden="true"><path d="M78 14c14 2 24 12 26 26M84 9l-6 5 7 4M98 35l6 5 5-7" fill="none" stroke="#E040E8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M16 104c2 14 12 24 26 26M10 109l6-5 5 7M37 125l5 5-6 5" fill="none" stroke="#E040E8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
+          '<span class="st wig"><img src="media/spec-thumb-b.jpg" alt="An unselected thumbnail rocking back and forth"></span></div></section>' +
+    '</div>'
+  };
   // The interview cut: open any page with ?long in the address to see the longer version of a project, where one exists.
   const LONG = /[?&]long\b/.test(location.search);
   function block(b){ return rvWrap(b.rv, blockInner(b)); }
@@ -1809,7 +1848,7 @@ const MV = {"ai-comments":"8de9422f","ai-desktop":"7f9d1144","ai-mobile":"1ee9f9
         if (b.labels) d = d.replace('<span class="scr">', '<span class="dlab">' + esc(b.labels[i]) + '</span><span class="scr">');
         return d;
       }).join('');
-      return '<figure class="fig">' + stage(devs, null, 'row' + (b.labels ? ' labelled' : '')) + b.row.map(verdict).join('') + (b.caption ? '<figcaption>' + esc(b.caption) + '</figcaption>' : '') + '</figure>';
+      return '<figure class="fig">' + stage(devs + (b.spec ? SPECS[b.spec] : ''), null, 'row' + (b.labels ? ' labelled' : '') + (b.spec ? ' with-spec' : '')) + b.row.map(verdict).join('') + (b.caption ? '<figcaption>' + esc(b.caption) + '</figcaption>' : '') + '</figure>';
     }
     if (b.quote) return '<blockquote class="quote"><p>' + esc(b.quote.text) + '</p><cite>' + esc(b.quote.who) + '</cite></blockquote>';
     if (b.list) return '<ul class="pts">' + b.list.map(l => '<li><strong>' + esc(l[0]) + '</strong> ' + esc(l[1]) + '</li>').join('') + '</ul>';
