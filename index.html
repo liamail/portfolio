@@ -639,7 +639,7 @@ html.lb-open{overflow:hidden}
 .tbl th{text-align:left;font-weight:600;color:var(--muted);font-size:.85rem;padding:0 16px 8px 0;border-bottom:1px solid var(--line)}
 .tbl td{padding:11px 16px 11px 0;border-bottom:1px solid var(--line);vertical-align:top}
 .tbl td:first-child{font-weight:600;width:48%}
-.mdl{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:clamp(14px,2.4vw,28px);align-items:start;background:var(--glass);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);border-radius:20px;padding:clamp(18px,3.4vw,36px);color:var(--ink)}
+.mdl{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:clamp(14px,2.4vw,28px);align-items:start;background:var(--glass);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);border-radius:20px;padding:var(--frame-pad);color:var(--ink)}
 .mdl-arrow{align-self:center;color:var(--accent);padding-top:28px}
 @media (max-width:760px){.mdl{grid-template-columns:minmax(0,1fr)}.mdl-arrow{transform:rotate(90deg);justify-self:center;padding:0}}
 .mdl-h{margin:0 0 12px;font-weight:600;font-size:.95rem}
@@ -667,9 +667,10 @@ html.lb-open{overflow:hidden}
 .sx-bar{position:absolute;top:0;bottom:0;border-radius:4px;overflow:hidden;color:#0c0c18;font-style:normal}
 .sx-bar span{display:block;font-size:.66rem;line-height:20px;padding:0 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sx-row.scenes .sx-bar span{line-height:30px}
-/* labelled rows: a short label over each frame, centred in the stage's (taller) top margin */
-.stage.labelled{padding-top:calc(var(--sp) + 18px)}
-.dlab{position:absolute;left:0;bottom:100%;height:calc(var(--sp) + 18px);display:flex;align-items:center;font-size:.8rem;font-weight:600;color:var(--muted);white-space:nowrap}
+/* labelled rows: a label over each frame, set like the schema diagram's Before and After headings
+   (.mdl-h): same size, weight and colour, 12px above the frame */
+.stage.labelled{padding-top:calc(var(--sp) + .95rem * 1.3 + 12px)}
+.dlab{position:absolute;left:0;bottom:calc(100% + 12px);font-size:.95rem;font-weight:600;line-height:1.3;color:var(--ink);white-space:nowrap}
 .gapnote{border:1.5px dashed var(--exp);border-radius:14px;padding:14px 18px;color:var(--muted);font-size:.95rem}
 .phbox{display:grid;place-items:center;aspect-ratio:16/9;border:1.5px dashed var(--line);border-radius:20px;background:color-mix(in srgb,var(--stage) 6%,transparent);padding:24px;text-align:center;color:var(--muted);font-size:.95rem}
 .pgrp{list-style:none;font-size:.72rem;font-weight:600;letter-spacing:.02em;color:var(--muted);opacity:.75;margin:14px 0 0;padding:0}
