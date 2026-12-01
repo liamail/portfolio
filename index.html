@@ -438,14 +438,16 @@ article .device.card{width:min(100%,480px)}
 /* Full screen. A liquid-glass layer fades in over the page while the visual flies to the middle.
    Its close button is the page's own (same place, same look); the page's builds out as it builds in. */
 .lb{position:fixed;inset:0;z-index:200;display:grid;place-items:center;cursor:zoom-out}
+article .fig .stage:not(:has(video)){touch-action:manipulation}
 .lb-bg{position:absolute;inset:0;background:color-mix(in srgb,var(--paper) 58%,transparent);-webkit-backdrop-filter:blur(28px) saturate(1.6);backdrop-filter:blur(28px) saturate(1.6);opacity:0;transition:opacity var(--t-move) var(--ease-io)}
 .lb.on .lb-bg{opacity:1}
 .lb-stage{position:relative;display:flex;justify-content:center;align-items:center;gap:24px}
-.lb-stage .device{transition:transform var(--t-move) var(--ease)}
+.lb-stage .device{transition:transform var(--t-move) var(--ease);will-change:transform}
 .lb-stage .device .scr{box-shadow:var(--lift)}
 .lb-stage .dlab{opacity:0;transition:opacity var(--t-fast)}
 .lb.on .lb-stage .dlab{opacity:1;transition-delay:.3s}
-.lb .lb-x{z-index:2;cursor:pointer;font:inherit;opacity:0;transform:scale(.6);transition:opacity .2s var(--ease-io),transform .32s var(--ease),color var(--t-fast)}
+/* the overlay's close: the same button, smaller, tucked into the top-right corner clear of any notch */
+.lb .lb-x{top:calc(env(safe-area-inset-top,0px) + 16px);right:calc(env(safe-area-inset-right,0px) + 16px);width:40px;height:40px;border-radius:10px;z-index:2;cursor:pointer;font:inherit;opacity:0;transform:scale(.6);transition:opacity .2s var(--ease-io),transform .32s var(--ease),color var(--t-fast)}
 .lb.on .lb-x{opacity:1;transform:none;transition-delay:.14s}
 .lb.on .lb-x:active{transform:scale(.94)}
 html.lb-open .navclose{opacity:0;transform:scale(.6);transition:opacity .2s var(--ease-io),transform .32s var(--ease)}
@@ -1920,7 +1922,7 @@ const MV = {"ai-comments":"8de9422f","ai-desktop":"7f9d1144","ai-mobile":"1ee9f9
     // fit the visuals to the window: widest the screen allows, no taller than it
     const ars = devs.map(d => { const m = (d.getAttribute('style') || '').match(/aspect-ratio:\s*([\d.]+)\s*\/\s*([\d.]+)/); return m ? m[1] / m[2] : 16 / 9; });
     const sum = ars.reduce((a, b) => a + b, 0), gap = 24 * (devs.length - 1);
-    const H = Math.min(window.innerHeight - 140, (Math.min(window.innerWidth - 96, 1600) - gap) / sum);
+    const H = Math.min(window.innerHeight - 140, (Math.min(window.innerWidth - (window.innerWidth < 600 ? 32 : 96), 1600) - gap) / sum);
     devs.forEach((d, i) => { d.style.width = (H * ars[i]) + 'px'; d.style.maxWidth = 'none'; d.style.flex = 'none'; });
     view.querySelectorAll('video').forEach(v => { v.removeAttribute('data-auto'); v.closest('.scr').classList.add('live'); v.muted = true; v.loop = true; const p = v.play(); if (p && p.catch) p.catch(() => {}); });
     const close = document.createElement('button');
@@ -1932,14 +1934,21 @@ const MV = {"ai-comments":"8de9422f","ai-desktop":"7f9d1144","ai-mobile":"1ee9f9
     lb._from = srcs.map(n => n.getBoundingClientRect());
     if (!reduce) devs.forEach((d, i) => {
       const f = lb._from[i], t = d.getBoundingClientRect(); if (!f || !t.width) return;
+      d.style.transition = 'none';   // jump to the start instantly; only the trip to the middle animates
       d.style.transformOrigin = '0 0';
       d.style.transform = 'translate(' + (f.left - t.left) + 'px,' + (f.top - t.top) + 'px) scale(' + (f.width / t.width) + ')';
     });
     lb.getBoundingClientRect();
     document.documentElement.classList.add('lb-open');
-    requestAnimationFrame(() => { if (!lb) return; lb.classList.add('on'); devs.forEach(d => { d.style.transform = ''; }); });
+    // two frames: the first paints the visual over its original, the second sets it moving
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      if (!lb) return; lb.classList.add('on');
+      devs.forEach(d => { d.style.transition = ''; d.style.transform = ''; });
+    }));
     close.focus({ preventScroll: true });
-    lb.addEventListener('click', zoomClose);
+    // a double tap opens it on the second tap's release; that tap's own click lands on the overlay, so ignore it
+    const opened = performance.now();
+    lb.addEventListener('click', () => { if (performance.now() - opened > 400) zoomClose(); });
   }
   function zoomClose(){
     if (!lb) return;
@@ -1964,6 +1973,17 @@ const MV = {"ai-comments":"8de9422f","ai-desktop":"7f9d1144","ai-mobile":"1ee9f9
   }, true);
   document.addEventListener('keydown', e => { if (lb && e.key === 'Escape') { e.preventDefault(); zoomClose(); } });
   window.addEventListener('hashchange', zoomClose);
+  // Double-click or double-tap a still image (not a video, where a tap plays and pauses) to open it full screen.
+  const still = t => { const st = t.closest('article .fig .stage'); return st && !st.querySelector('video') && !t.closest('.xp') ? st : null; };
+  main.addEventListener('dblclick', e => { const st = still(e.target); if (st) { e.preventDefault(); zoomOpen(st); } });
+  let tap = null;
+  main.addEventListener('pointerup', e => {
+    if (e.pointerType === 'mouse') return;
+    const st = still(e.target); if (!st) { tap = null; return; }
+    const now = performance.now();
+    if (tap && tap.st === st && now - tap.t < 320 && Math.hypot(e.clientX - tap.x, e.clientY - tap.y) < 30) { tap = null; e.preventDefault(); zoomOpen(st); }
+    else tap = { st, t: now, x: e.clientX, y: e.clientY };
+  });
   function initDock(){
     // The chapter progress bar at the bottom of a project. Off for now: the sticky chapter titles
     // already say where you are. Set FLAGS.dock to true to bring it back.
