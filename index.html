@@ -284,6 +284,9 @@ body.splash-open{overflow:hidden}
 .device.phone{width:min(100%,280px);--b:2.2cqw;--r:10cqw}
 .device.phone .scr{border-radius:var(--r);box-shadow:0 0 0 var(--b) var(--bezel),var(--lift)}
 .device.wide{width:100%}
+/* a spec page shown whole, as a document on the stage */
+.device.doc{width:min(100%,620px)}
+.device.doc .scr{border-radius:10px;box-shadow:var(--lift)}
 .device.card{width:min(100%,400px)}
 .device.card .scr{border-radius:14px;box-shadow:var(--lift)}
 .device.wide .scr{border-radius:10px;box-shadow:var(--lift)}
@@ -659,6 +662,9 @@ html.lb-open{overflow:hidden}
 .sx-bar{position:absolute;top:0;bottom:0;border-radius:4px;overflow:hidden;color:#0c0c18;font-style:normal}
 .sx-bar span{display:block;font-size:.66rem;line-height:20px;padding:0 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sx-row.scenes .sx-bar span{line-height:30px}
+/* labelled rows: a short label over each frame, centred in the stage's (taller) top margin */
+.stage.labelled{padding-top:calc(var(--sp) + 18px)}
+.dlab{position:absolute;left:0;bottom:100%;height:calc(var(--sp) + 18px);display:flex;align-items:center;font-size:.8rem;font-weight:600;color:var(--muted);white-space:nowrap}
 .gapnote{border:1.5px dashed var(--exp);border-radius:14px;padding:14px 18px;color:var(--muted);font-size:.95rem}
 .phbox{display:grid;place-items:center;aspect-ratio:16/9;border:1.5px dashed var(--line);border-radius:20px;background:color-mix(in srgb,var(--stage) 6%,transparent);padding:24px;text-align:center;color:var(--muted);font-size:.95rem}
 .pgrp{list-style:none;font-size:.72rem;font-weight:600;letter-spacing:.02em;color:var(--muted);opacity:.75;margin:14px 0 0;padding:0}
@@ -818,11 +824,12 @@ const SITE = {
             ["Media landed on the wrong track.", "People dropped clips onto the top track, which showed even when empty, and barely used the main track. Now, as soon as you drag something in from the side panel, a drop zone appears on the main track, so an empty design shows you where to start. It shipped."],
             ["Templates opened too small to work with.", "Elements came in too slim to grab without zooming. I designed a default zoom that fits the timeline to the design, with minimum sizes so clips stay easy to work with. It ran as an experiment, then was paused while engineering works through performance issues. The design still stands."]
           ] },
-          { media: { src: "sticky-track", w: 1600, h: 900, shape: "wide", alt: "Two editors side by side with the same design: overlay tracks above the main track and two audio tracks below it. Both scroll from the audio up to the top tracks. Before, the main track scrolls away with the audio. After, the audio scrolls away but the main track stays at the bottom, and the overlays scroll behind it.", caption: "The main track as the anchor. Before, it scrolled away with the audio. After, the audio scrolls away and the main track stays in view." } },
-          { grid: [
-            { src: "empty-dropzone", w: 1600, h: 864, shape: "wide", alt: "An empty video design. A video is dragged from the Elements panel, a drop zone appears on the main track and the clip lands there.", cap: "<b>A place to start.</b> Drag anything in and the main track shows where it goes." },
-            { src: "fig-zoom-fit", img: true, w: 1400, h: 870, shape: "wide", alt: "Spec for default timeline zoom: principles such as minimum widths for clips and keeping the add button in view, with short and medium designs as examples.", cap: "<b>Zoom to fit.</b> The rules for a default zoom: fill the space, keep clips at least 44px wide and keep the add button in view." }
-          ] },
+          { row: [
+            { src: "sticky-a", w: 1092, h: 1158, shape: "wide", alt: "Before: an editor with overlay tracks above the main track and two audio tracks below. Scrolling up to the top tracks, the main track scrolls away with the audio." },
+            { src: "sticky-b", w: 1092, h: 1158, shape: "wide", alt: "After: the same editor scrolling up. The audio scrolls away, but the main track stays at the bottom and the overlays scroll behind it." }
+          ], labels: ["Before", "After"], caption: "The main track as the anchor. Before, it scrolled away with the audio. After, the audio scrolls away and the main track stays in view." },
+          { media: { src: "empty-dropzone", w: 1600, h: 864, shape: "wide", alt: "An empty video design. A video is dragged from the Elements panel, a drop zone appears on the main track and the clip lands there.", caption: "A place to start. Drag anything in and the main track shows where it goes." } },
+          { media: { src: "fig-zoom-fit", img: true, w: 1468, h: 1950, shape: "doc", alt: "Spec for default timeline zoom. Principles: fill the space, minimum widths for clips, captions and audio, restore zoom when a design reopens and keep the add button in view. Example scenarios for short, medium and long designs, designs with secondary elements and designs with long audio.", caption: "Zoom to fit. The rules for a default zoom, with how it handles short, medium and long designs." } },
           { quote: { text: "Liam was the lead designer who worked strategically to embed research insights into his designs.", who: "Design researcher, Canva" } }
         ]},
         { title: "Designed for the phone", blocks: [
@@ -1106,7 +1113,7 @@ const SITE = {
   /* ---------- media ---------- */
   // Each file's address carries a fingerprint of its contents, so a changed file is always fetched
   // fresh rather than from a browser's cache. Written by tools/stamp-media.py.
-const MV = {"ai-comments":"8de9422f","ai-desktop":"7f9d1144","ai-mobile":"1ee9f9d0","auto-timing":"52244b75","balance":"d49c19ed","beat-sync":"dd5680ed","beat-zoom":"8a52d630","bs-snap":"4028534a","bs-zoom":"4f8a1164","cv-beatsync":"deda03ac","cv-bgremove":"efe5136e","cv-dragdrop":"cd835d21","cv-highlights":"bc19e7e6","duck":"d97d6332","empty-dropzone":"adc9937d","enhance":"5702ab93","fig-ai-prompt":"916cc49a","fig-dropzone":"92c0445e","fig-mm-flyout":"eff1cb25","fig-optin-banner":"98e9b26a","fig-optin-banner-zoom":"bd7d4aad","fig-optin-setting":"3c548560","fig-rearrange-spec":"781b21d6","fig-slip-board":"bed82c76","fig-snap-board":"f036325c","fig-snap-spec":"7b35ca59","fig-trim-states":"896d77a9","fig-trim-width":"255fbd9d","fig-zoom-fit":"2a9df85e","match-move":"22cf972d","mm-btrack":"2ce5af4e","mobile-ia":"a2e44fd2","mobile-overlay":"74762ec2","mobile-rearrange":"b4841362","mute":"a4d12411","overlay-drop":"a0815be7","simple-full":"b2e8ed6e","smart-trim":"3a9f8a9a","sticky-track":"fe6f4326","timeline-canvas":"bcd3dc0d","timeline-mobile":"2e0d99be","timeline-resize":"766a62cb","tl-existing-mobile":"d682bd27","tl-onboarding":"74971a7c","tl-onboarding-desktop":"e0ddc7ac","tl-switch-mobile":"69b1b141","zoom-bar":"bd9ceaf9"};  // media fingerprints, written by tools/stamp-media.py
+const MV = {"ai-comments":"8de9422f","ai-desktop":"7f9d1144","ai-mobile":"1ee9f9d0","auto-timing":"52244b75","balance":"d49c19ed","beat-sync":"dd5680ed","beat-zoom":"8a52d630","bs-snap":"4028534a","bs-zoom":"4f8a1164","cv-beatsync":"deda03ac","cv-bgremove":"efe5136e","cv-dragdrop":"cd835d21","cv-highlights":"bc19e7e6","duck":"d97d6332","empty-dropzone":"adc9937d","enhance":"5702ab93","fig-ai-prompt":"916cc49a","fig-dropzone":"92c0445e","fig-mm-flyout":"eff1cb25","fig-optin-banner":"98e9b26a","fig-optin-banner-zoom":"bd7d4aad","fig-optin-setting":"3c548560","fig-rearrange-spec":"781b21d6","fig-slip-board":"bed82c76","fig-snap-board":"f036325c","fig-snap-spec":"7b35ca59","fig-trim-states":"896d77a9","fig-trim-width":"255fbd9d","fig-zoom-fit":"8d8b3453","match-move":"22cf972d","mm-btrack":"2ce5af4e","mobile-ia":"a2e44fd2","mobile-overlay":"74762ec2","mobile-rearrange":"b4841362","mute":"a4d12411","overlay-drop":"a0815be7","simple-full":"b2e8ed6e","smart-trim":"3a9f8a9a","sticky-a":"8c367819","sticky-b":"75a2dde7","sticky-track":"fe6f4326","timeline-canvas":"bcd3dc0d","timeline-mobile":"2e0d99be","timeline-resize":"766a62cb","tl-existing-mobile":"d682bd27","tl-onboarding":"74971a7c","tl-onboarding-desktop":"e0ddc7ac","tl-switch-mobile":"69b1b141","zoom-bar":"bd9ceaf9"};  // media fingerprints, written by tools/stamp-media.py
   const mv = src => MV[src] ? '?v=' + MV[src] : '';
   function device(m){
     if (m.img) return '<div class="device ' + m.shape + ' pic" style="aspect-ratio:' + m.w + ' / ' + m.h + '"><span class="scr"><img class="still" src="media/' + m.src + '.jpg' + mv(m.src) + '" alt="' + esc(m.alt) + '"></span></div>';
@@ -1771,8 +1778,18 @@ const MV = {"ai-comments":"8de9422f","ai-desktop":"7f9d1144","ai-mobile":"1ee9f9
     if (b.gap) return '<p class="gapnote">' + esc(b.gap) + '</p>';
     if (b.placeholder) return '<figure class="fig"><div class="phbox"><span>' + esc(b.placeholder) + '</span></div></figure>';
     if (b.media) return figure(b.media);
-    // A row that mixes a wide screen with a phone sets them at one height: each grows by its aspect ratio.
-    if (b.row) return '<figure class="fig">' + stage(b.row.map(m => new Set(b.row.map(r => r.shape)).size > 1 ? device(m).replace('style="aspect-ratio:', 'style="flex:' + (m.w / m.h).toFixed(4) + ' 1 0;min-width:0;width:auto;max-width:none;aspect-ratio:') : device(m)).join(''), null, 'row') + b.row.map(verdict).join('') + (b.caption ? '<figcaption>' + esc(b.caption) + '</figcaption>' : '') + '</figure>';
+    // A row with anything but phones sets its frames at one height: each grows by its aspect ratio.
+    // Labels (a before and after, say) sit above each frame in the stage's top margin.
+    if (b.row) {
+      const fit = b.row.some(r => r.shape !== 'phone');
+      const devs = b.row.map((m, i) => {
+        let d = device(m);
+        if (fit) d = d.replace('style="aspect-ratio:', 'style="flex:' + (m.w / m.h).toFixed(4) + ' 1 0;min-width:0;width:auto;max-width:none;aspect-ratio:');
+        if (b.labels) d = d.replace('<span class="scr">', '<span class="dlab">' + esc(b.labels[i]) + '</span><span class="scr">');
+        return d;
+      }).join('');
+      return '<figure class="fig">' + stage(devs, null, 'row' + (b.labels ? ' labelled' : '')) + b.row.map(verdict).join('') + (b.caption ? '<figcaption>' + esc(b.caption) + '</figcaption>' : '') + '</figure>';
+    }
     if (b.quote) return '<blockquote class="quote"><p>' + esc(b.quote.text) + '</p><cite>' + esc(b.quote.who) + '</cite></blockquote>';
     if (b.list) return '<ul class="pts">' + b.list.map(l => '<li><strong>' + esc(l[0]) + '</strong> ' + esc(l[1]) + '</li>').join('') + '</ul>';
     if (b.demo) return '<figure class="fig"><div class="tdemo" data-demo></div>' + (b.caption ? '<figcaption>' + esc(b.caption) + '</figcaption>' : '') + '</figure>';
