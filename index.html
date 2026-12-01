@@ -447,11 +447,15 @@ article .fig .stage:not(:has(video)){touch-action:manipulation}
 .lb-stage .dlab{opacity:0;transition:opacity var(--t-fast)}
 .lb.on .lb-stage .dlab{opacity:1;transition-delay:.3s}
 /* the overlay's close: the same button, smaller, tucked into the top-right corner clear of any notch */
-.lb .lb-x{top:calc(env(safe-area-inset-top,0px) + 16px);right:calc(env(safe-area-inset-right,0px) + 16px);width:40px;height:40px;border-radius:10px;z-index:2;cursor:pointer;font:inherit;opacity:0;transform:scale(.6);transition:opacity .2s var(--ease-io),transform .32s var(--ease),color var(--t-fast)}
-.lb.on .lb-x{opacity:1;transform:none;transition-delay:.14s}
+/* One close button, two sizes. The project's close sits in the top-right corner; opening full screen
+   shrinks it into the overlay's smaller close in the same corner, and closing grows it back. Both are
+   pinned by their top-right corner and cross-fade as they scale, so it reads as one button. */
+.navclose{top:calc(env(safe-area-inset-top,0px) + 16px);right:calc(env(safe-area-inset-right,0px) + 16px);transform-origin:100% 0}
+.lb .lb-x{top:calc(env(safe-area-inset-top,0px) + 16px);right:calc(env(safe-area-inset-right,0px) + 16px);width:40px;height:40px;border-radius:10px;z-index:2;cursor:pointer;font:inherit;transform-origin:100% 0;opacity:0;transform:scale(1.27);transition:opacity .16s var(--ease-io),transform .34s var(--ease),color var(--t-fast)}
+.lb.on .lb-x{opacity:1;transform:none}
 .lb.on .lb-x:active{transform:scale(.94)}
-html.lb-open .navclose{opacity:0;transform:scale(.6);transition:opacity .2s var(--ease-io),transform .32s var(--ease)}
-html.lb-closing .navclose{transition:opacity .2s var(--ease-io) .12s,transform .32s var(--ease) .12s}
+html.lb-open .navclose{opacity:0;transform:scale(.787);transition:opacity .16s var(--ease-io),transform .34s var(--ease)}
+html.lb-closing .navclose{transition:opacity .16s var(--ease-io),transform .34s var(--ease)}
 html.lb-open{overflow:hidden}
 @media (prefers-reduced-motion:reduce){.lb-bg,.lb-stage .device,.lb .lb-x,.navclose{transition:none}}
 /* Project brief and numbers */
