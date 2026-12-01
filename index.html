@@ -630,6 +630,11 @@ html.lb-open{overflow:hidden}
 .stage.tile{min-height:0}
 .fgrid figcaption b{color:var(--ink);font-weight:600}
 @media (max-width:720px){.fgrid{grid-template-columns:minmax(0,1fr)}}
+/* each frame's padding is in its basis, so the rest splits by aspect ratio and the media match in height */
+.fgrid.fit{display:flex;align-items:flex-start}
+.fgrid.fit>.fig{flex:var(--ar) 1 calc(2 * var(--frame-pad));min-width:0}
+.fgrid.fit .device{width:100%;max-width:none}
+@media (max-width:720px){.fgrid.fit{display:grid}}
 .tbl{border-collapse:collapse;width:100%;max-width:44em;margin:6px 0;font-size:.98rem}
 .tbl th{text-align:left;font-weight:600;color:var(--muted);font-size:.85rem;padding:0 16px 8px 0;border-bottom:1px solid var(--line)}
 .tbl td{padding:11px 16px 11px 0;border-bottom:1px solid var(--line);vertical-align:top}
@@ -828,10 +833,10 @@ const SITE = {
             { src: "sticky-a", w: 1092, h: 1158, shape: "wide", alt: "Before: an editor with overlay tracks above the main track and two audio tracks below. Scrolling up to the top tracks, the main track scrolls away with the audio." },
             { src: "sticky-b", w: 1092, h: 1158, shape: "wide", alt: "After: the same editor scrolling up. The audio scrolls away, but the main track stays at the bottom and the overlays scroll behind it." }
           ], labels: ["Before", "After"], caption: "The main track as the anchor. Before, it scrolled away with the audio. After, the audio scrolls away and the main track stays in view." },
-          { row: [
-            { src: "empty-dropzone", w: 1600, h: 864, shape: "wide", alt: "An empty video design. A video is dragged from the Elements panel, a drop zone appears on the main track and the clip lands there." },
-            { src: "fig-zoom-fit", img: true, w: 1468, h: 1950, shape: "doc", alt: "Spec for default timeline zoom. Principles: fill the space, minimum widths for clips, captions and audio, restore zoom when a design reopens and keep the add button in view. Example scenarios for short, medium and long designs, designs with secondary elements and designs with long audio." }
-          ], caption: "A place to start: drag anything in and the main track shows where it goes. Beside it, the zoom-to-fit spec, with the rules and how it handles short, medium and long designs." },
+          { grid: [
+            { src: "empty-dropzone", w: 1600, h: 864, shape: "wide", alt: "An empty video design. A video is dragged from the Elements panel, a drop zone appears on the main track and the clip lands there.", cap: "<b>A place to start.</b> Drag anything in and the main track shows where it goes." },
+            { src: "fig-zoom-fit", img: true, w: 1468, h: 1950, shape: "doc", alt: "Spec for default timeline zoom. Principles: fill the space, minimum widths for clips, captions and audio, restore zoom when a design reopens and keep the add button in view. Example scenarios for short, medium and long designs, designs with secondary elements and designs with long audio.", cap: "<b>Zoom to fit.</b> The rules, and how it handles short, medium and long designs." }
+          ], fit: true },
           { quote: { text: "Liam was the lead designer who worked strategically to embed research insights into his designs.", who: "Design researcher, Canva" } }
         ]},
         { title: "Designed for the phone", blocks: [
@@ -1774,7 +1779,8 @@ const MV = {"ai-comments":"8de9422f","ai-desktop":"7f9d1144","ai-mobile":"1ee9f9
   function block(b){ return rvWrap(b.rv, blockInner(b)); }
   function blockInner(b){
     if (b.p) return '<p>' + esc(b.p) + '</p>';
-    if (b.grid) return '<div class="fgrid' + (b.grid.length === 2 ? ' two' : '') + '">' + b.grid.map(m => '<figure class="fig">' + stage(device(m), null, 'tile') + verdict(m) + (m.cap ? '<figcaption>' + capHTML(m.cap) + '</figcaption>' : '') + '</figure>').join('') + '</div>';
+    // fit: frames of different shapes side by side at one height, each with its own caption and full screen
+    if (b.grid) return '<div class="fgrid' + (b.grid.length === 2 ? ' two' : '') + (b.fit ? ' fit' : '') + '">' + b.grid.map(m => '<figure class="fig"' + (b.fit ? ' style="--ar:' + (m.w / m.h).toFixed(4) + '"' : '') + '>' + stage(device(m), null, 'tile') + verdict(m) + (m.cap ? '<figcaption>' + capHTML(m.cap) + '</figcaption>' : '') + '</figure>').join('') + '</div>';
     if (b.table) return '<table class="tbl"><thead><tr>' + b.table.head.map(h => '<th>' + esc(h) + '</th>').join('') + '</tr></thead><tbody>' + b.table.rows.map(r => '<tr>' + r.map(c => '<td>' + esc(c) + '</td>').join('') + '</tr>').join('') + '</tbody></table>';
     if (b.diagram === 'model') return modelDiagram();
     if (b.gap) return '<p class="gapnote">' + esc(b.gap) + '</p>';
