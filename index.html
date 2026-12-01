@@ -919,8 +919,10 @@ const SITE = {
           { demo: "timeline", caption: "Drag a scene to reorder it, or drag its right edge to trim. In the simple view, elements always travel with their scene. Open the full timeline to see them, then switch smart linking off and reorder again to see what it was protecting you from. A sketch of the behaviour, rebuilt for this page." }
         ]},
         { title: "What I learned", blocks: [
-          { p: "Senior leadership saw the simple timeline as the answer. The full timeline and the switch for linking looked like lower priorities, and the instinct was to tuck them away for a cleaner editor." },
-          { p: "Testing told a more nuanced story. People liked the simple view, but they always needed a way back to full control. With linking on by default and its control hidden, the editor behaved in ways they couldn't explain. Simple should be the default, not the ceiling: hide complexity until someone needs it, but keep the way to it in plain sight." },
+          { list: [
+            ["Serve the greatest number.", "One of Canva's principles is greatest good for the greatest number. The new timeline was on track for that: about 1 in 70 switched back, and some of those returned as the fixes landed. When a small, vocal group stayed away, the direction shifted to a simple view by default to win them back. Testing showed the cost, as most people still needed a way back to full control. The steadier path of more fixes and the performance work would have served the many better. Next time I'd make that case earlier, with the numbers, before the direction is set."],
+            ["Stay close to engineering.", "Weekly design office hours were an experiment in how we worked. Engineers brought problems in flight and we solved them in the room, rather than over comments and tickets. It's the way of working I'd bring anywhere."]
+          ] },
           { quote: { text: "He pushed for testing multiple variants to find the best result, and kept iterating on proposed solutions even after landing on a direction.", who: "Software engineer, Canva" } }
         ]}
       ],
