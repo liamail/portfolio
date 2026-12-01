@@ -902,7 +902,7 @@ const SITE = {
           { p: "With engineering, we changed how those templates open in the new timeline. Consecutive duplicates merge into one element that spans scenes, and some transitions work differently, among a few other fixes. In parallel we worked with the content team on new guidelines for making templates for the new timeline." }
         ]},
         { title: "A year of fixing", blocks: [
-          { p: "After launch I worked through the paper cuts with engineering: playhead behaviour, selection, drag and drop, audio and transitions. I started weekly design office hours so engineers could bring problems in flight and we could solve them in the room." },
+          { p: "After launch our PM stepped away, and engineers joined from other teams to help the new timeline land. I kept the work moving: making decisions with engineers in real time, working through the paper cuts (playhead behaviour, selection, drag and drop, audio and transitions) and shipping improvements in small steps. I started weekly design office hours so engineers could bring problems in flight and we could solve them in the room." },
           { p: "Most of the improvements I led were written up as specs that engineers built from directly. Some ideas I explored first in prototypes and motion studies." },
           { grid: [
             { src: "fig-snap-spec", img: true, w: 1800, h: 1225, shape: "wide", alt: "Spec for the snapping indicator: a vertical line where a dragged edge meets another edge, a recoloured playhead when it meets the playhead, and notes on when to show and hide it.", cap: "<b>Snapping indicators.</b> A line appears only when a dragged edge comes within reach of something real. Built from customer feedback." },
@@ -914,14 +914,14 @@ const SITE = {
         { title: "Simple by default", blocks: [
           { p: "Publishing was slower to recover than we hoped. The confusion wasn't any one control, it was the model itself, which our launch-scoped tests had missed. Templates made it worse: one could become dozens of rows. The answer was a simple view that hides element tracks until you ask for them, with linking that keeps overlays moving with their scene." },
           { media: { src: "simple-full", w: 1600, h: 898, shape: "wide", alt: "Switching between the simple timeline and the full multi-track timeline on desktop.", caption: "Simple view and full timeline. One control switches between them." } },
-          { p: "Testing changed the defaults. People rated linking very useful but couldn't find its control, and in the first experiment only about one in four found their way out of the simple view. So the design remembers the view you choose, and puts the way to see everything where people already look." },
-          { p: "Linking was the other half. In the simple view, overlays travel with their scene, so reordering or trimming a scene never strands a title or sticker. A small working model of both ideas:" },
+          { p: "Testing changed the defaults. In the first experiment, only about one in four people found their way out of the simple view to the full timeline. So the design remembers the view you choose, and puts the way to see everything where people already look." },
+          { p: "Linking was the other half. In the simple view, overlays travel with their scene, so reordering or trimming a scene never strands a title or sticker. People rated it very useful, but most couldn't find its control or tell what was linked. A small working model of both ideas:" },
           { demo: "timeline", caption: "Drag a scene to reorder it, or drag its right edge to trim. In the simple view, elements always travel with their scene. Open the full timeline to see them, then switch smart linking off and reorder again to see what it was protecting you from. A sketch of the behaviour, rebuilt for this page." }
         ]},
         { title: "What I learned", blocks: [
           { list: [
             ["Serve the greatest number.", "One of Canva's principles is greatest good for the greatest number. The new timeline was on track for that: about 1 in 70 switched back, and some of those returned as the fixes landed. When a small, vocal group stayed away, the direction shifted to a simple view by default to win them back. Testing showed the cost, as most people still needed a way back to full control. The steadier path of more fixes and the performance work would have served the many better. Next time I'd make that case earlier, with the numbers, before the direction is set."],
-            ["Stay close to engineering.", "Weekly design office hours were an experiment in how we worked. Engineers brought problems in flight and we solved them in the room, rather than over comments and tickets. It's the way of working I'd bring anywhere."]
+            ["Stay close to engineering.", "With a growing team and no PM, the fastest way through was deciding together in real time. Office hours made that a habit, and it's the way of working I'd bring anywhere."]
           ] },
           { quote: { text: "He pushed for testing multiple variants to find the best result, and kept iterating on proposed solutions even after landing on a direction.", who: "Software engineer, Canva" } }
         ]}
