@@ -546,8 +546,8 @@ html.lb-open{overflow:hidden}
 .td-row.el{height:30px}.td-row.main{height:46px}.td-row.aud{height:20px;margin-bottom:0;overflow:hidden}
 .td-clip{position:absolute;top:3px;bottom:3px;border-radius:7px;display:flex;align-items:center;padding:0 9px;font-size:.8rem;font-weight:600;white-space:nowrap;overflow:hidden;cursor:grab;touch-action:none;transition:left .2s var(--ease),width .2s var(--ease),box-shadow .15s}
 .td-clip.drag{transition:box-shadow .15s;cursor:grabbing;z-index:3;box-shadow:0 6px 18px rgba(0,0,0,.25)}
-.td-clip.sc{background:var(--accent-soft);color:var(--ink)}
-.td-clip.sc b{margin-left:8px;font-size:.7rem;padding:1px 6px;border-radius:999px;background:var(--exp-soft);color:var(--ink);transition:opacity .2s}
+.td-clip.sc{color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+.td-clip.sc b{font-size:.72rem;font-weight:600;padding:2px 8px;border-radius:6px;background:var(--exp-soft);border:1px solid var(--exp);color:var(--ink);transition:opacity .2s}
 .td-els.open~.td-row.main .td-clip.sc b{opacity:0}
 .td-clip.ov{background:var(--exp-soft);color:var(--ink);border:1px solid var(--exp)}
 .td-clip.ov.loose{border-style:dashed}
@@ -2008,7 +2008,7 @@ const MV = {"ai-comments":"8de9422f","ai-desktop":"7f9d1144","ai-mobile":"1ee9f9
   /* ---------- timeline demo ---------- */
   function initDemo(){
     const el = main.querySelector('[data-demo]'); if (!el) return;
-    const SPAN = 22, MIN = 2, MAX = 8, HUES = ['#2a2f6b', '#3b2a6b', '#1f4a6b', '#4a2a5c'];
+    const SPAN = 22, MIN = 2, MAX = 8, HUES = ['#5b4ae8', '#7b5cf0', '#4a63dc', '#8f63e8'];   // the site's violet to blue range; each scene keeps its colour in the preview
     const fresh = () => ({
       scenes: [{ id: 'a', name: 'Intro', d: 4 }, { id: 'b', name: 'Product', d: 5 }, { id: 'c', name: 'Detail', d: 4 }, { id: 'd', name: 'Outro', d: 3 }],
       els: [{ id: 1, label: 'Title', scene: 'a', off: 0.5, t: 0.5, d: 3, row: 0 }, { id: 2, label: 'Price tag', scene: 'b', off: 1, t: 5, d: 3, row: 0 },
@@ -2033,7 +2033,7 @@ const MV = {"ai-comments":"8de9422f","ai-desktop":"7f9d1144","ai-mobile":"1ee9f9
     function build(){
       mainRow.innerHTML = ''; rows.forEach(r => { r.innerHTML = ''; });
       st.scenes.forEach(s => { const n = document.createElement('div'); n.className = 'td-clip sc'; n.tabIndex = 0; n.dataset.scene = s.id;
-        n.setAttribute('role', 'button'); n.innerHTML = '<span></span><b></b><i class="td-trim" data-trim="' + s.id + '"></i>'; mainRow.appendChild(n); nodes[s.id] = n; });
+        n.setAttribute('role', 'button'); n.style.backgroundColor = HUES['abcd'.indexOf(s.id)]; n.innerHTML = '<b></b><i class="td-trim" data-trim="' + s.id + '"></i>'; mainRow.appendChild(n); nodes[s.id] = n; });
       st.els.forEach(e => { const n = document.createElement('div'); n.className = 'td-clip ov'; n.tabIndex = 0; n.dataset.el = e.id; n.setAttribute('role', 'button'); n.textContent = e.label; rows[e.row].appendChild(n); nodes['e' + e.id] = n; });
     }
     // With linking on, every element keeps its place inside its scene. With it off, elements stay at
@@ -2047,10 +2047,11 @@ const MV = {"ai-comments":"8de9422f","ai-desktop":"7f9d1144","ai-mobile":"1ee9f9
     function update(){
       const k = 100 / SPAN; let t = 0;
       st.scenes.forEach(s => {
-        const n = nodes[s.id], count = st.els.filter(e => e.scene === s.id).length;
+        const n = nodes[s.id], mine = st.els.filter(e => e.scene === s.id), count = mine.length;
         if (!(drag && drag.kind === 'scene' && drag.id === s.id)) n.style.left = t * k + '%';
         n.style.width = 'calc(' + s.d * k + '% - 3px)';
-        n.firstChild.textContent = s.name; n.children[1].textContent = count ? count + (count === 1 ? ' element' : ' elements') : ''; n.children[1].style.display = count ? '' : 'none';
+        // the badge names the scene's elements, so the simple view still says what's riding along
+        n.firstChild.textContent = count ? mine[0].label + (count > 1 ? ' +' + (count - 1) : '') : ''; n.firstChild.style.display = count ? '' : 'none';
         n.setAttribute('aria-label', s.name + ' scene, ' + s.d + ' seconds. Arrow keys reorder.');
         t += s.d;
       });
