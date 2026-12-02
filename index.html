@@ -834,7 +834,7 @@ const SITE = {
       chapters: [
         { title: "The problem", blocks: [
           { p: "Feedback kept saying the same thing: our video editor was too limited. Creators wanted the control of a real multi-track editor, and CapCut and others were already giving it to them. To keep the people we had and win new ones, we had to catch up, and quickly." },
-          { p: "Canva's first video editor treated a video as a stack of pages, like a slideshow with a play button. The new model put everything on one page, so every element got its own timing on a multi-track timeline. That was a big step up in power, and a new idea to learn: a main track with layers above it, which the old page controls didn't map onto." },
+          { p: "Canva's first video editor treated a video as a stack of pages, like a slideshow with a play button. The new model put everything on one page, so every element got its own timing on a multi-track timeline. That was a big step up in power, and a new idea to learn: a main track with layers above it, which the old page controls didn't map onto. It also meant titles and stickers no longer belonged to a scene, so linking them back was planned from the start as a fast follow." },
           { diagram: "model" }
         ]},
         { title: "What I did", blocks: [
@@ -851,7 +851,7 @@ const SITE = {
           ], caption: "Resizing the timeline, making an overlay from the toolbar and rearranging the main track." }
         ]},
         { title: "Simple by default", blocks: [
-          { p: "Publishing was slower to recover than we hoped. The confusion wasn't any one control. For most people it was the new model meeting old templates, which our launch-scoped tests had missed. Even with templates built for the new timeline at the top of search, many still picked older ones that opened as dozens of rows. The answer was a simple view that hides element tracks until you ask for them, with linking that keeps overlays moving with their scene." },
+          { p: "Publishing was slower to recover than we hoped. The confusion wasn't any one control. For most people it was the new model meeting old templates, which our launch-scoped tests had missed. Even with templates built for the new timeline at the top of search, many still picked older ones that opened as dozens of rows. The answer was a simple view that hides element tracks until you ask for them. It landed alongside linking, the fast follow that keeps overlays moving with their scene." },
           { media: { src: "simple-full", w: 1600, h: 898, shape: "wide", alt: "Switching between the simple timeline and the full multi-track timeline on desktop.", caption: "Simple view and full timeline. One control switches between them." } },
           { p: "Testing changed the defaults. In the first experiment, only about one in four people found their way out of the simple view. So the design remembers the view you choose, and puts the way to see everything where people already look. People rated linking very useful too, but most couldn't find its control." }
         ]},
@@ -867,7 +867,7 @@ const SITE = {
       chaptersLong: [
         { title: "The problem", blocks: [
           { p: "Feedback kept saying the same thing: our video editor was too limited. Creators wanted the control of a real multi-track editor, and CapCut and others were already giving it to them. To keep the people we had and win new ones, we had to catch up, and quickly." },
-          { p: "Canva's first video editor treated a video as a stack of pages, like a slideshow with a play button. The new model put everything on one page, so every element got its own timing on a multi-track timeline. That was a big step up in power, and a new idea to learn: a main track with layers above it, which the old page controls didn't map onto." },
+          { p: "Canva's first video editor treated a video as a stack of pages, like a slideshow with a play button. The new model put everything on one page, so every element got its own timing on a multi-track timeline. That was a big step up in power, and a new idea to learn: a main track with layers above it, which the old page controls didn't map onto. It also meant titles and stickers no longer belonged to a scene, so linking them back was planned from the start as a fast follow." },
           { diagram: "model" }
         ]},
         { title: "Finding where it broke", blocks: [
@@ -925,10 +925,10 @@ const SITE = {
           ] }
         ]},
         { title: "Simple by default", blocks: [
-          { p: "Publishing was slower to recover than we hoped. The confusion wasn't any one control. For most people it was the new model meeting old templates, which our launch-scoped tests had missed. We put templates built for the new timeline at the top of search, but many people still picked older ones. The answer was a simple view that hides element tracks until you ask for them, with linking that keeps overlays moving with their scene." },
+          { p: "Publishing was slower to recover than we hoped. The confusion wasn't any one control. For most people it was the new model meeting old templates, which our launch-scoped tests had missed. We put templates built for the new timeline at the top of search, but many people still picked older ones. The answer was a simple view that hides element tracks until you ask for them. It landed alongside linking, the fast follow we'd planned all along." },
           { media: { src: "simple-full", w: 1600, h: 898, shape: "wide", alt: "Switching between the simple timeline and the full multi-track timeline on desktop.", caption: "Simple view and full timeline. One control switches between them." } },
           { p: "Testing changed the defaults. In the first experiment, only about one in four people found their way out of the simple view to the full timeline. So the design remembers the view you choose, and puts the way to see everything where people already look." },
-          { p: "Linking was the other half. In the simple view, overlays travel with their scene, so reordering or trimming a scene never strands a title or sticker. People rated it very useful, but most couldn't find its control or tell what was linked. A small working model of both ideas:" },
+          { p: "Linking keeps overlays travelling with their scene, so reordering or trimming never strands a title or sticker. The idea was there before I joined. I designed its first UI and worked out the final behaviour with engineers over a few rounds. We tested several versions of its entry point, some of them mine: people rated linking very useful, but most couldn't find its control or tell what was linked. A small working model of both ideas:" },
           { demo: "timeline", caption: "Drag a scene to reorder it, or drag its right edge to trim. In the simple view, elements always travel with their scene. Open the full timeline to see them, then switch smart linking off and reorder again to see what it was protecting you from. A sketch of the behaviour, rebuilt for this page." }
         ]},
         { title: "What I learned", blocks: [
